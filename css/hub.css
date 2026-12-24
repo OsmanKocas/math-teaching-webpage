@@ -1,0 +1,59 @@
+/* Hub: pick a monster. Shared styles live in base.css. */
+
+body{
+  background-image:
+    radial-gradient(circle at 18% 10%, rgba(255,159,28,.18), transparent 44%),
+    radial-gradient(circle at 82% 86%, rgba(76,201,240,.18), transparent 46%);
+}
+
+.stage{gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 20px);}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none}
+
+.wordmark{
+  font-size:clamp(36px,11.5vw,50px);
+  font-weight:700;line-height:.88;letter-spacing:-.02em;
+  margin:0;color:var(--lime);text-shadow:5px 5px 0 var(--ink);
+}
+.wordmark span{display:block;color:var(--pink)}
+
+.lang{
+  flex:none;margin-top:6px;
+  display:flex;border:3px solid rgba(255,244,224,.22);
+  border-radius:14px;overflow:hidden;
+}
+.lang button{
+  font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;
+  background:none;border:none;color:rgba(255,244,224,.55);
+  padding:8px 11px;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--tangerine);color:var(--ink)}
+
+.doors{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;min-height:0}
+
+.door{
+  display:flex;align-items:center;gap:16px;
+  background:rgba(255,244,224,.08);
+  border:5px solid var(--ink);border-radius:28px;
+  box-shadow:0 7px 0 var(--ink);
+  padding:18px 16px;cursor:pointer;
+  text-decoration:none;color:inherit;
+  transition:transform .07s ease, box-shadow .07s ease;
+}
+.door:active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+.door svg{width:88px;height:88px;flex:none}
+.door h2{margin:0;font-size:25px;font-weight:700;line-height:1.05}
+.door p{margin:5px 0 0;font-size:14px;font-weight:500;color:rgba(255,244,224,.6);line-height:1.35}
+.door .age{
+  display:inline-block;margin-top:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:.05em;
+  padding:4px 10px;border-radius:20px;
+}
+.door.little .age{background:var(--pink);color:var(--ink)}
+.door.big .age{background:var(--sky);color:var(--ink)}
+
+.foot{text-align:center;font-size:13px;font-weight:500;color:rgba(255,244,224,.32);flex:none;margin:0}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.door.little svg{animation:float 3.2s ease-in-out infinite}
+.door.big svg{animation:float 3.2s ease-in-out .9s infinite}

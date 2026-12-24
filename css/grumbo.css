@@ -1,0 +1,150 @@
+/* Grumbo: counting. Shared styles live in base.css. */
+
+body{
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255,159,28,.18), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(76,201,240,.18), transparent 48%);
+}
+
+.stage{padding:
+      calc(env(safe-area-inset-top) + 10px) 14px
+      calc(env(safe-area-inset-bottom) + 14px);}
+
+/* ============ TITLE ============ */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px}
+#heroMonster{width:min(58vw,220px);height:min(58vw,220px);animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.03)}}
+
+.playbtn{
+  width:118px;height:118px;border-radius:50%;
+  background:var(--lime);border:6px solid var(--ink);
+  box-shadow:0 8px 0 var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  animation:pulse 1.9s ease-in-out infinite;
+}
+.playbtn:active{transform:translateY(8px);box-shadow:0 0 0 var(--ink);animation:none}
+.playbtn svg{width:48px;height:48px;margin-left:8px}
+@keyframes pulse{
+  0%,100%{box-shadow:0 8px 0 var(--ink)}
+  50%{box-shadow:0 8px 0 var(--ink),0 0 0 16px rgba(198,241,53,.16)}
+}
+
+/* ============ MODE PICKER ============ */
+.modes{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.mode{
+  background:rgba(255,244,224,.09);
+  border:5px solid var(--ink);
+  border-radius:26px;
+  box-shadow:0 6px 0 var(--ink);
+  padding:16px;
+  display:flex;align-items:center;gap:16px;
+  cursor:pointer;
+}
+.mode:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.mode svg{width:76px;height:76px;flex:none}
+.mode-name{font-size:26px;font-weight:700;color:var(--cream)}
+
+.rangepick{display:flex;gap:12px;justify-content:center;padding-bottom:4px}
+.range{
+  flex:1;
+  background:rgba(255,244,224,.09);
+  border:4px solid rgba(255,244,224,.25);
+  border-radius:20px;padding:12px;
+  display:flex;justify-content:center;gap:7px;align-items:center;flex-wrap:wrap;
+  cursor:pointer;
+}
+.range[aria-pressed="true"]{background:var(--tangerine);border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.range i{width:13px;height:13px;border-radius:50%;background:var(--cream);display:block}
+.range[aria-pressed="true"] i{background:var(--ink)}
+
+/* ============ PLAY ============ */
+.home,.askbtn{
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:rgba(255,244,224,.13);display:grid;place-items:center;cursor:pointer;
+}
+.home svg{width:22px;height:22px}
+.askbtn svg{width:24px;height:24px}
+.stars{display:flex;gap:6px}
+.stars svg{width:26px;height:26px}
+.stars .s{fill:rgba(255,244,224,.2)}
+.stars .s.lit{fill:var(--tangerine);animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+.tray{
+  background:rgba(0,0,0,.18);
+  border-radius:28px;
+  padding:14px;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+  gap:10px;
+  min-height:150px;
+  flex:1;
+}
+.tray.pair{gap:0;padding:0;background:none;flex-wrap:nowrap;align-items:stretch}
+.half{
+  flex:1;margin:0 5px;
+  background:rgba(0,0,0,.18);border-radius:26px;
+  border:5px solid transparent;
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:9px;
+  padding:12px;cursor:pointer;
+}
+.half:active{transform:scale(.97)}
+.half.win{border-color:var(--lime);background:rgba(198,241,53,.16)}
+.half.nope{animation:shake .4s ease}
+
+.item{width:52px;height:52px;display:block}
+.item.small{width:40px;height:40px}
+.item.tap{cursor:pointer}
+.item.counting{animation:bounce .45s ease}
+.item.eaten{animation:vanish .4s ease forwards}
+.item.arrive{animation:drop .35s ease backwards}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-16px) scale(1.22)}}
+@keyframes vanish{to{transform:scale(0) rotate(35deg);opacity:0}}
+@keyframes drop{from{transform:translateY(-26px) scale(.4);opacity:0}}
+
+.bay{display:flex;justify-content:center;padding:2px 0}
+#monster{width:104px;height:104px;display:block}
+.bay.yay #monster{animation:hop .55s ease}
+.bay.hmm #monster{animation:shake .45s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-24px) rotate(-7deg)}65%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+.choices{display:flex;gap:12px;justify-content:center}
+.num{
+  flex:1;max-width:110px;aspect-ratio:1;
+  background:var(--cream);color:var(--ink);
+  border:5px solid var(--ink);border-radius:24px;
+  box-shadow:0 7px 0 var(--ink);
+  font-family:inherit;font-size:52px;font-weight:700;
+  display:grid;place-items:center;cursor:pointer;
+}
+.num:active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+.num.right{background:var(--lime);animation:pop .45s ease}
+.num.nope{animation:shake .4s ease;background:rgba(255,244,224,.45)}
+
+.target{display:flex;align-items:center;justify-content:center;gap:14px}
+.bignum{
+  width:104px;height:104px;
+  background:var(--sky);color:var(--ink);
+  border:6px solid var(--ink);border-radius:26px;
+  box-shadow:0 7px 0 var(--ink);
+  font-size:62px;font-weight:700;
+  display:grid;place-items:center;
+}
+.tally{display:flex;gap:6px;flex-wrap:wrap;max-width:150px}
+.tally i{width:16px;height:16px;border-radius:50%;background:rgba(255,244,224,.22);display:block}
+.tally i.on{background:var(--lime);animation:pop .3s ease}
+
+/* ============ CELEBRATE ============ */
+.party{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+#partyMonster{width:min(52vw,200px);height:min(52vw,200px);animation:hop .6s ease 3}
+.bigstars{display:flex;gap:10px}
+.bigstars svg{width:46px;height:46px;fill:var(--tangerine)}
+.bigstars svg:nth-child(1){animation:pop .5s ease .10s backwards}
+.bigstars svg:nth-child(2){animation:pop .5s ease .25s backwards}
+.bigstars svg:nth-child(3){animation:pop .5s ease .40s backwards}
+.bigstars svg:nth-child(4){animation:pop .5s ease .55s backwards}
+.bigstars svg:nth-child(5){animation:pop .5s ease .70s backwards}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti b{position:absolute;width:11px;height:16px;border-radius:2px;animation:fall 1.5s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.2}}

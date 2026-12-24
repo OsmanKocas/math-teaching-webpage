@@ -1,0 +1,35 @@
+/* Shared by every page: colours, reset, page frame, screens. */
+
+:root{
+  --grape:#2E1A47;
+  --lime:#C6F135;
+  --pink:#FF5CA8;
+  --tangerine:#FF9F1C;
+  --sky:#4CC9F0;
+  --cream:#FFF4E0;
+  --ink:#160C24;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+
+body{
+  margin:0;
+  font-family:'Fredoka',system-ui,-apple-system,sans-serif;
+  background:var(--grape);
+  color:var(--cream);
+  display:flex;justify-content:center;
+  touch-action:manipulation;
+}
+
+.stage{width:100%;max-width:460px;display:flex;flex-direction:column}
+
+/* main.js removes .loading once the labels are in the right language */
+.loading .stage{visibility:hidden}
+
+.screen{display:none;flex-direction:column;flex:1;gap:12px}
+.screen.on{display:flex}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;height:44px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}

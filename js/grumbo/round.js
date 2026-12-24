@@ -1,0 +1,74 @@
+/* Round flow: turn, win, gentle nudge, party.
+   A mode is a function that sets up one turn, then calls win() or nudge(). */
+import { show } from "../core/dom.js";
+import { pick } from "../core/random.js";
+import { ROUND, T, after, blip, say, speaker, state, timers } from "./context.js";
+import { confetti, drawBigStars, drawStars, newSnack, paintStars, setBay, setMonster } from "./scene.js";
+
+let playTurn = null;
+
+export function startRound(mode){
+  timers.clear();
+  playTurn = mode;
+  state.step = 0;
+  drawStars();
+  show("s-play");
+  nextTurn();
+}
+export function replay(){ startRound(playTurn); }
+
+export function leaveRound(){
+  timers.clear();
+  speaker.stop();
+  show("s-modes");
+}
+
+function nextTurn(){
+  if (state.step >= ROUND){ party(); return; }
+  state.busy = false;
+  setBay("");
+  setMonster("idle");
+  newSnack();
+  playTurn();
+}
+
+/* Say the instruction, and remember it for the "say it again" button. */
+export function ask(prompt){
+  state.prompt = prompt;
+  after(420, () => say(prompt));
+}
+
+export function win(){
+  state.step++;
+  paintStars();
+  setBay("yay");
+  setMonster("yay");
+  blip(660, .14);
+  after(110, () => blip(880, .2));
+  say(pick(T.cheers), .9);
+  after(1500, nextTurn);
+}
+
+/* Wrong answer: no penalty, just try again. */
+export function nudge(node){
+  node.classList.add("nope");
+  after(430, () => node.classList.remove("nope"));
+  setBay("hmm");
+  setMonster("hmm");
+  blip(220, .2);
+  say(pick(T.retry));
+  after(750, () => {
+    if (state.busy) return;           // already answered: keep the happy face
+    setBay("");
+    setMonster("idle");
+  });
+}
+
+function party(){
+  show("s-party");
+  setMonster("yay", "partyMonster");
+  drawBigStars();
+  confetti();
+  [523, 659, 784, 1047].forEach((f, i) => after(i * 140, () => blip(f, .22)));
+  after(700, () => say(T.finished, .9));
+}

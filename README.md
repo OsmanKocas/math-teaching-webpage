@@ -6,17 +6,38 @@ No build step, no dependencies, no server code — just static files.
 ## Structure
 
 ```
-index.html            hub: pick a monster
-count.html            Grumbo — counting, ages 3-5
-math.html             Zizzo — four operations, ages 5-9
-manifest.json         makes it installable to the home screen
-apple-touch-icon.png  iOS home-screen icon (180px)
-icon-192.png          Android / PWA icon
-icon-512.png          Android / PWA icon, maskable
-README.md             this file
+index.html  count.html  math.html    page markup only
+css/base.css                         colours, reset, page frame (all pages)
+css/hub.css  grumbo.css  zizzo.css   one per page
+js/core/                             shared: language, sound, speech, timers, random
+js/hub/                              pick a monster
+js/grumbo/                           counting, ages 3-5
+  modes/                             one file per game: count, feed, more
+  round.js                           turns, stars, win, gentle nudge
+  strings.js                         every word, English and Turkish
+js/zizzo/                            four operations and fractions, ages 5-9
+  questions.js                       makes the questions (pure, tested)
+  pictures.js                        dots, arrays, plates, bars
+  sum-view.js  fraction-view.js      show a question, collect the answer
+  round.js                           turns, marking, results
+  strings.js                         every word, English and Turkish
+tests/                               checks on the question maker
 ```
 
-All files live at the top level of the repo, in one folder.
+The browser loads the modules directly, so there is still no build step.
+Modules need a web server, so double-clicking an .html file shows a blank
+page. To try it on a computer:
+
+```
+python3 -m http.server      then open http://localhost:8000
+node --test tests/*.mjs     run the tests
+```
+
+**Adding a Grumbo game:** write `js/grumbo/modes/yours.js`, list it in
+`MODES` in `js/grumbo/main.js`, and add a card to `count.html`.
+
+**Saving progress later:** `endTurn()` in `js/zizzo/round.js` and `win()` in
+`js/grumbo/round.js` are the places where a result is known.
 
 ## Language
 
@@ -102,7 +123,7 @@ Division always divides exactly; subtraction never goes negative.
 
 1. Open your repository on github.com
 2. **Add file → Upload files**
-3. Drag in all eight files
+3. Drag in all the files and the `css` and `js` folders
 4. **Commit changes**
 5. Settings → Pages → Source: *Deploy from a branch*, branch `main`,
    folder `/ (root)` → Save
@@ -125,37 +146,32 @@ installed, delete the shortcut and re-add it.
 
 ## Adding a third language
 
-Both games keep every visible string in a `STR` object near the top of their
-`<script>` block. Copy the `en` block, translate the values, and add the
-language code to the check in the `LANG` detector and to the toggle. For a
-language whose number words carry suffixes, the one thing to watch is the
-`give` template in count.html — `"Give me {n}!"` assumes the number word drops
-in unchanged.
+Copy the `en` block in each of the three `strings.js` files and translate the
+values. Add the code to `LANGS` in `js/core/i18n.js`, a button to
+`index.html`, and update `wireLangButton`, which currently flips between two
+languages. For a language whose number words carry suffixes, watch the `give`
+template in `js/grumbo/strings.js`: `"Give me {n}!"` assumes the number word
+drops in unchanged.
 
 ## Tuning
 
-**count.html**
+**Grumbo**
 
-- `var ROUND = 5;` — stars per round. Five is about ninety seconds, roughly a
-  three-year-old's attention span.
-- `u.rate = opts.rate || 0.82;` — speech speed. Lower is slower.
-- The `SNACKS` array holds four inline SVG drawings on a 64x64 grid.
+- `ROUND` in `context.js`: stars per round. Five is about ninety seconds.
+- `rate` in `js/core/speech.js`: speech speed. Lower is slower.
+- `SNACKS` in `art.js`: four inline SVG drawings on a 64x64 grid.
 
-**math.html**
+**Zizzo**
 
-- `var ROUND = 10;` — questions per round.
-- `makeQuestion()` holds the number ranges for each tier and operation.
-- `fracDenoms()` holds the denominators offered at each tier — currently
-  2/3/4, then up to 6, then up to 12.
-- `makeFraction()` picks between the three question shapes with equal weight.
-  Change the `pick([...])` array to bias it, e.g. repeat `"compare"` to make
-  comparisons more common for a younger kid.
-- `tooMany(n)` caps how many dots get drawn before the picture falls back to a
-  text description. Raise it on tablets.
-- Three wrong tries reveals the answer; change the `state.tries === 2` branch
-  in `check()` to adjust.
+- `ROUND` in `context.js`: questions per round.
+- `makeSum()` in `questions.js`: number ranges for each size and operation.
+- `fracDenoms()` in `questions.js`: denominators offered at each size.
+- `makeFraction()` in `questions.js`: picks between the three question shapes.
+  Repeat `"compare"` in the `pick([...])` list to make comparisons more common.
+- `tooMany(n)` in `pictures.js`: how many dots before the picture becomes text.
+- `wrong()` in `round.js`: three wrong tries reveals the answer.
 
-Colours are CSS variables at the top of each file's `<style>` block.
+Colours are at the top of `css/base.css`.
 
 ## Notes
 
