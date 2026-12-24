@@ -10,6 +10,7 @@ export const STRINGS = {
     more:"More!",
     pickGame:"Pick a game!",
     finished:"You did it! Hooray!",
+    grew:"You are ready for bigger numbers!",
     retry:["Try again","Hmm, look again","Have another go"],
     cheers:["Yes!","Yum!","Well done!","That's it!","Good job!","Delicious!"],
     modes:["How many?","Feed me","Which is more?"]
@@ -24,6 +25,7 @@ export const STRINGS = {
     more:"Daha çok!",
     pickGame:"Bir oyun seç!",
     finished:"Başardın! Yaşasın!",
+    grew:"Artık daha büyük sayılara hazırsın!",
     retry:["Tekrar dene","Hmm, tekrar bak","Bir daha dene"],
     cheers:["Evet!","Mmm!","Aferin!","İşte bu!","Çok güzel!","Nefis!"],
     modes:["Kaç tane?","Beni doyur","Hangisi daha çok?"]

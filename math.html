@@ -26,7 +26,7 @@
       <button class="iconbtn" id="toHub" aria-label="Back">
         <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z" fill="#FFF4E0"/></svg>
       </button>
-      <div></div>
+      <div class="starcount"></div>
       <button class="iconbtn" id="langBtn" aria-label="Language">
         <span id="langTag" style="font-size:14px;font-weight:700">EN</span>
       </button>
@@ -36,23 +36,29 @@
       <div>
         <p class="label">Choose a skill</p>
         <div class="ops" id="ops">
+            <span class="lv"></span>
           <div class="op" data-op="+" role="button">
+            <span class="lv"></span>
             <div class="sym">+</div>
             <div class="txt">Adding<small>put together</small></div>
           </div>
           <div class="op" data-op="−" role="button">
+            <span class="lv"></span>
             <div class="sym">−</div>
             <div class="txt">Taking away<small>what's left</small></div>
           </div>
           <div class="op" data-op="×" role="button">
+            <span class="lv"></span>
             <div class="sym">×</div>
             <div class="txt">Times<small>rows of things</small></div>
           </div>
           <div class="op" data-op="÷" role="button">
+            <span class="lv"></span>
             <div class="sym">÷</div>
             <div class="txt">Sharing<small>fair plates</small></div>
           </div>
           <div class="op wide" data-op="½" role="button">
+            <span class="lv"></span>
             <div class="sym">½</div>
             <div class="txt">Fractions<small>parts of a whole</small></div>
           </div>
@@ -62,7 +68,8 @@
       <div>
         <p class="label">How big?</p>
         <div class="tiers" id="tiers">
-          <div class="tier" data-tier="1" aria-pressed="true" role="button">Small<small>to 10</small></div>
+          <div class="tier" data-tier="0" aria-pressed="true" role="button">Auto<small>grows with you</small></div>
+          <div class="tier" data-tier="1" aria-pressed="false" role="button">Small<small>to 10</small></div>
           <div class="tier" data-tier="2" aria-pressed="false" role="button">Medium<small>to 20</small></div>
           <div class="tier" data-tier="3" aria-pressed="false" role="button">Big<small>to 100</small></div>
         </div>
@@ -127,10 +134,11 @@
       <button class="iconbtn" id="quit2" aria-label="Back">
         <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div></div><div style="width:44px"></div>
+      <div class="starcount"></div><div style="width:44px"></div>
     </div>
     <div class="done">
       <p class="big" id="score"></p>
+      <p class="earned"><span id="earned"></span><b id="reached"></b></p>
       <div class="review" id="review"></div>
       <button class="again" id="again">Go again</button>
       <button class="ghost" id="switch">Pick something else</button>

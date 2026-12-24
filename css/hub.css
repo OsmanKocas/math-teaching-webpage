@@ -57,3 +57,11 @@ body{
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .door.little svg{animation:float 3.2s ease-in-out infinite}
 .door.big svg{animation:float 3.2s ease-in-out .9s infinite}
+
+.total{justify-content:center;font-size:24px}
+.total svg{width:30px;height:30px}
+.erase{
+  align-self:center;flex:none;font-family:inherit;font-size:13px;font-weight:500;
+  background:none;border:none;color:rgba(255,244,224,.5);text-decoration:underline;padding:6px 12px;cursor:pointer;
+}
+.erase[hidden]{display:none}

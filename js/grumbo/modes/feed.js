@@ -9,7 +9,7 @@ import { addSnacks, emptyTray, setBay, setMonster } from "../scene.js";
 let eaten = 0;
 
 export function feed(){
-  const n = state.target = rand(1, Math.min(state.max, 6));
+  const n = state.target = rand(1, state.max);
   eaten = 0;
 
   const tray = emptyTray();

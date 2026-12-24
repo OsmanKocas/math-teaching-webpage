@@ -9,14 +9,17 @@ No build step, no dependencies, no server code — just static files.
 index.html  count.html  math.html    page markup only
 css/base.css                         colours, reset, page frame (all pages)
 css/hub.css  grumbo.css  zizzo.css   one per page
-js/core/                             shared: language, sound, speech, timers, random
+js/core/                             shared: language, sound, speech, timers,
+                                     random, levels (ladder), saving (progress)
 js/hub/                              pick a monster
 js/grumbo/                           counting, ages 3-5
   modes/                             one file per game: count, feed, more
+  levels.js                          how big the numbers get
   round.js                           turns, stars, win, gentle nudge
   strings.js                         every word, English and Turkish
 js/zizzo/                            four operations and fractions, ages 5-9
   questions.js                       makes the questions (pure, tested)
+  levels.js                          the ten steps for each skill
   pictures.js                        dots, arrays, plates, bars
   sum-view.js  fraction-view.js      show a question, collect the answer
   round.js                           turns, marking, results
@@ -34,10 +37,9 @@ node --test tests/*.mjs     run the tests
 ```
 
 **Adding a Grumbo game:** write `js/grumbo/modes/yours.js`, list it in
-`MODES` in `js/grumbo/main.js`, and add a card to `count.html`.
+`MODES` in `js/grumbo/main.js` and `PLAN` in `js/grumbo/levels.js`, and add a
+card to `count.html`.
 
-**Saving progress later:** `endTurn()` in `js/zizzo/round.js` and `win()` in
-`js/grumbo/round.js` are the places where a result is known.
 
 ## Language
 
@@ -49,7 +51,24 @@ The site picks a language from the device, then lets you override it:
 - The EN/TR switch on the hub, and the small language button on each game
   screen, set the choice; it carries between pages through the URL
 
-No cookies or local storage, so nothing to clear and nothing to consent to.
+## Progress
+
+Stars, levels and the last size picked are saved in the browser's local
+storage. Nothing leaves the device, and no name or age is asked for.
+
+- One set of progress per browser, shared by everyone who plays on it.
+- A star for every question solved, even after a wrong try.
+- **Auto** is the default size. A skill goes up a level after 8 of the last 10
+  right first time, or the first 5 on a level all right. It goes back one,
+  without saying so, after 3 misses in the last 5.
+- Sizes picked by hand still earn stars but leave the level alone.
+- "Start over" on the first page erases everything, after typing a word.
+- Safari can erase a site's storage after about a week without a visit. Adding
+  the game to the Home Screen avoids that, but the Home Screen copy keeps its
+  own separate progress.
+
+The rules are in `js/core/ladder.js`, saving is in `js/core/progress.js`, and
+the steps are in `levels.js` for each monster.
 
 ### Turkish speech
 

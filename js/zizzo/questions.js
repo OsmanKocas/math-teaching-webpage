@@ -4,40 +4,44 @@
 
 import { rand, pick } from "../core/random.js";
 
-/* The one entry point. op is + − × ÷ or ½; tier is 1, 2 or 3. */
+/* A fixed size, chosen by hand: tier is 1, 2 or 3. levels.js has the
+   steps used when the size grows by itself. op is + − × ÷ or ½. */
 export function makeQuestion(op, tier){
-  return op === "½" ? makeFraction(tier) : makeSum(op, tier);
+  return op === "½" ? makeFraction(["name","compare","add"], fracDenoms(tier))
+                    : makeSum(op, tier);
+}
+
+/* A finished + − × ÷ question. */
+export function sum(op, a, b){
+  const ans = op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : a / b;
+  return { kind:"sum", a, b, op, ans, label:a + " " + op + " " + b, ansText:String(ans) };
 }
 
 /* ---------------- Question generation ---------------- */
 function makeSum(op, t){
-  var a, b, ans;
+  var a, b;
 
   if (op === "+"){
     var cap = t===1 ? 10 : t===2 ? 20 : 100;
     a = rand(1, cap-1);
     b = rand(1, Math.max(1, cap-a));
-    ans = a+b;
   }
   else if (op === "−"){
     var cap2 = t===1 ? 10 : t===2 ? 20 : 100;
     a = rand(2, cap2);
     b = rand(1, a);              // never negative
-    ans = a-b;
   }
   else if (op === "×"){
     var top = t===1 ? 5 : t===2 ? 10 : 12;
     a = rand(2, top);
     b = rand(2, top);
-    ans = a*b;
   }
   else {                          // ÷ always exact
     var d  = rand(2, t===1 ? 5 : t===2 ? 10 : 12);
     var q2 = rand(2, t===1 ? 5 : t===2 ? 10 : 12);
-    a = d*q2; b = d; ans = q2;
+    a = d*q2; b = d;
   }
-  return { kind:"sum", a:a, b:b, op:op, ans:ans,
-           label:a + " " + op + " " + b, ansText:String(ans) };
+  return sum(op, a, b);
 }
 
 /* ---------------- Fractions ----------------
@@ -55,9 +59,9 @@ function fracDenoms(t){
   return t===1 ? [2,3,4] : t===2 ? [2,3,4,5,6] : [2,3,4,5,6,8,10,12];
 }
 
-function makeFraction(t){
-  var kind = pick(["name","compare","add"]);
-  var pool = fracDenoms(t);
+/* kinds: question shapes to choose from. pool: denominators allowed. */
+export function makeFraction(kinds, pool){
+  var kind = pick(kinds);
 
   if (kind === "name"){
     var d, n, guard = 0;

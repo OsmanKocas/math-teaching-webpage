@@ -148,3 +148,9 @@ body{
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .confetti b{position:absolute;width:11px;height:16px;border-radius:2px;animation:fall 1.5s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.2}}
+
+/* ============ LEVELS AND STARS ============ */
+.range svg{width:42px;height:28px;color:var(--cream)}
+.range[aria-pressed="true"] svg{color:var(--ink)}
+.party .starcount{font-size:30px}
+.party .starcount svg{width:36px;height:36px}

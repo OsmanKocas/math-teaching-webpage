@@ -1,23 +1,36 @@
 /* Round flow and marking, the same for every skill. */
 import { $, show } from "../core/dom.js";
 import { fill } from "../core/i18n.js";
+import { addStar, choice, choose, levelOf, record } from "../core/progress.js";
 import { pick } from "../core/random.js";
+import { paintStarCount } from "../core/star-count.js";
 import { ROUND, T, after, blip, timers } from "./context.js";
 import { fractionView } from "./fraction-view.js";
+import { TOP, questionAt } from "./levels.js";
 import { makeQuestion } from "./questions.js";
 import { sumView } from "./sum-view.js";
 
 const ACCENT = { "+":"var(--lime)", "−":"var(--pink)", "×":"var(--sky)",
                  "÷":"var(--tangerine)", "½":"#B892FF" };
 
-/* What the child picked on the setup screen. */
-export const settings = { op:"+", tier:1, aid:true };
+/* What was picked on the setup screen. tier 0 is Auto: the level moves by
+   itself. 1, 2 and 3 are fixed sizes and leave the level alone. */
+export const settings = {
+  op: "+",
+  tier: choice("zizzo.tier", [0, 1, 2, 3], 0),
+  aid: choice("zizzo.aid", [true, false], true)
+};
+export function setTier(tier){ settings.tier = tier; choose("zizzo.tier", tier); }
+export function setAid(aid){ settings.aid = aid; choose("zizzo.aid", aid); }
 
-let q, view, step, right, marks, missed, tries, locked;
+export function level(op){ return levelOf("zizzo:" + op, TOP); }
+
+let q, view, step, right, earned, reached, marks, missed, tries, locked;
 
 export function begin(){
   timers.clear();
-  step = 0; right = 0; marks = []; missed = [];
+  step = 0; right = 0; earned = 0; reached = 0; marks = []; missed = [];
+  q = null;
   document.documentElement.style.setProperty("--accent", ACCENT[settings.op]);
   show("s-play");
   newTurn();
@@ -35,11 +48,21 @@ function newTurn(){
   $("note").textContent = "";
   $("note").classList.remove("bad");
 
-  q = makeQuestion(settings.op, settings.tier);
+  q = nextQuestion();
   view = q.kind === "sum" ? sumView : fractionView;
   view.render(q, grade);
   paintPicture();
   drawPips();
+}
+
+/* Never the same question twice running. */
+function nextQuestion(){
+  const make = () => settings.tier === 0
+    ? questionAt(settings.op, level(settings.op))
+    : makeQuestion(settings.op, settings.tier);
+  let next = make();
+  for (let i = 0; q && next.label === q.label && i < 20; i++) next = make();
+  return next;
 }
 
 /* In "name" and "compare" the bars are the question, so never hide them. */
@@ -79,6 +102,8 @@ function correct(node){
   blip(680, .13);
   after(100, () => blip(900, .18));
   if (firstGo) right++;
+  earned++;                           // a star for getting there, however long it took
+  addStar();
   $("note").textContent = firstGo ? pick(T.good) : T.late;
   endTurn(firstGo, 1050);
 }
@@ -108,9 +133,14 @@ function wrong(node){
   }
 }
 
-/* The one place a question's result is known: save progress from here. */
 function endTurn(firstGo, wait){
   locked = true;
+  if (settings.tier === 0 && record("zizzo:" + settings.op, firstGo, TOP)){
+    reached = level(settings.op);
+    $("note").textContent = fill(T.levelUp, { n:reached });
+    [784, 988, 1175].forEach((f, i) => after(250 + i * 120, () => blip(f, .2)));
+    wait = 2000;
+  }
   marks[step] = firstGo;
   if (!firstGo) missed.push(q);
   step++;
@@ -131,9 +161,13 @@ function drawPips(){
 
 function finish(){
   $("score").innerHTML = right + '<small>' + fill(T.outOf, { n:ROUND }) + '</small>';
+  $("earned").textContent = fill(T.earned, { n:earned });
+  /* only if they are still there: a late slip can bring the level back down */
+  $("reached").textContent = reached && level(settings.op) >= reached ? fill(T.reached, { n:reached }) : "";
+  paintStarCount();
   const facts = new Map(missed.map(m => [m.label, m.ansText]));
   $("review").innerHTML = !facts.size
-    ? '<p>' + T.clean + '</p>'
+    ? '<p>' + (settings.tier === 0 ? T.cleanAuto : T.clean) + '</p>'
     : '<p>' + T.practise + '</p>' + Array.from(facts, ([label, ans]) =>
         '<div class="fact"><span>' + label + '</span><b>' + ans + '</b></div>').join("");
   show("s-done");

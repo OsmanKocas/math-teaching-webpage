@@ -33,3 +33,7 @@ body{
 .topbar{display:flex;align-items:center;justify-content:space-between;height:44px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* star total */
+.starcount{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:700;color:var(--cream)}
+.starcount svg{width:24px;height:24px;fill:var(--tangerine)}

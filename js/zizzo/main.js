@@ -1,9 +1,10 @@
 /* Zizzo: the four operations and fractions, each with a picture that
    shows why the answer is the answer. */
 import { $, press, reveal } from "../core/dom.js";
-import { wireLangButton, withLang } from "../core/i18n.js";
+import { fill, wireLangButton, withLang } from "../core/i18n.js";
+import { paintStarCount } from "../core/star-count.js";
 import { LANG, T, blip } from "./context.js";
-import { begin, leaveRound, settings, togglePicture, typeKey } from "./round.js";
+import { begin, leaveRound, level, setAid, setTier, settings, togglePicture, typeKey } from "./round.js";
 
 /* ---- labels ---- */
 function paint(selector, texts){
@@ -12,13 +13,25 @@ function paint(selector, texts){
   });
 }
 /* fractions describe their sizes differently from whole numbers */
-function paintTiers(){ paint("#tiers .tier", settings.op === "½" ? T.fTiers : T.tiers); }
+function paintTiers(){ paint("#tiers .tier", [T.auto].concat(settings.op === "½" ? T.fTiers : T.tiers)); }
+
+/* Everything on the setup screen that changes as the child plays. */
+function paintSetup(){
+  document.querySelectorAll(".op").forEach(o => {
+    o.querySelector(".lv").textContent =
+      settings.tier === 0 ? fill(T.level, { n:level(o.dataset.op) }) : "";
+  });
+  press($("tiers"), document.querySelector('[data-tier="' + settings.tier + '"]'));
+  press($("aids"),  document.querySelector('[data-aid="' + (settings.aid ? 1 : 0) + '"]'));
+  paintStarCount();
+}
 
 document.documentElement.lang = LANG;
 document.querySelectorAll(".label").forEach((n, i) => { n.textContent = [T.skill, T.size, T.pics][i]; });
 paint("#ops .txt", T.ops.concat([T.opFrac]));
 paint("#aids .tier", T.aids);
 paintTiers();
+paintSetup();
 document.querySelector(".veil").textContent = T.veil;
 $("again").textContent = T.again;
 $("switch").textContent = T.other;
@@ -39,12 +52,12 @@ function wireChoice(id, choose){
     const t = e.target.closest(".tier");
     if (!t) return;
     choose(t.dataset);
-    press($(id), t);
+    paintSetup();
     blip(480, .1);
   });
 }
-wireChoice("tiers", d => { settings.tier = Number(d.tier); });
-wireChoice("aids",  d => { settings.aid = d.aid === "1"; });
+wireChoice("tiers", d => setTier(Number(d.tier)));
+wireChoice("aids",  d => setAid(d.aid === "1"));
 
 /* ---- play screen ---- */
 $("pad").addEventListener("click", e => {
@@ -60,7 +73,10 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---- moving between screens ---- */
-["quit", "quit2", "switch"].forEach(id => $(id).addEventListener("click", leaveRound));
+["quit", "quit2", "switch"].forEach(id => $(id).addEventListener("click", () => {
+  leaveRound();
+  paintSetup();
+}));
 $("again").addEventListener("click", begin);
 $("toHub").addEventListener("click", () => { location.href = withLang("index.html", LANG); });
 
