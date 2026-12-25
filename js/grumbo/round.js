@@ -7,23 +7,26 @@ import { paintStarCount } from "../core/star-count.js";
 import { ROUND, T, after, blip, say, speaker, state, timers } from "./context.js";
 import { confetti, drawBigStars, drawStars, newSnack, paintStars, setBay, setMonster } from "./scene.js";
 
-/* turn sets up one question; plan says how it gets harder (levels.js). */
-let turn = null, plan = null, grew = false;
+/* game.next() gives { turn, plan }: turn sets up one question, plan says how
+   it gets harder (levels.js). game.finish(), if there is one, runs at the
+   end and returns something to say. game.leave replaces the menu. */
+let game = null, plan = null, grew = false;
 
-export function startRound(mode){
+export function startRound(next){
   timers.clear();
-  ({ turn, plan } = mode);
+  game = next;
   grew = false;
   state.step = 0;
   drawStars();
   show("s-play");
   nextTurn();
 }
-export function replay(){ startRound({ turn, plan }); }
+export function replay(){ startRound(game); }
 
 export function leaveRound(){
   timers.clear();
   speaker.stop();
+  if (game.leave){ game.leave(); return; }
   paintStarCount();
   show("s-modes");
 }
@@ -32,13 +35,15 @@ function nextTurn(){
   if (state.step >= ROUND){ party(); return; }
   state.busy = false;
   state.slipped = false;
+  const now = game.next();
+  plan = now.plan;
   state.max = state.range
     ? Math.min(state.range, plan.cap)
     : plan.steps[levelOf(plan.skill, plan.steps.length) - 1];
   setBay("");
   setMonster("idle");
   newSnack();
-  turn();
+  now.turn();
 }
 
 /* Say the instruction, and remember it for the "say it again" button. */
@@ -77,11 +82,12 @@ export function nudge(node){
 }
 
 function party(){
+  const extra = game.finish ? game.finish() : "";
   show("s-party");
   setMonster("yay", "partyMonster");
   drawBigStars();
   paintStarCount();
   confetti();
   [523, 659, 784, 1047].forEach((f, i) => after(i * 140, () => blip(f, .22)));
-  after(700, () => say(grew ? T.finished + " " + T.grew : T.finished, .9));
+  after(700, () => say([T.finished, extra, grew && T.grew].filter(Boolean).join(" "), .9));
 }

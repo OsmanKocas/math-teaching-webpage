@@ -1,24 +1,5 @@
-/* Grumbo, his snacks and the stars, all as inline SVG. */
-
-/* ---------------- Monster ---------------- */
-export function monsterSVG(mood){
-  var mouth = mood === "yay" ? "M40 78q20 22 40 0"
-            : mood === "hmm" ? "M46 88q14 -11 28 0"
-            : "M46 82q14 12 28 0";
-  var r = mood === "yay" ? 6.5 : mood === "hmm" ? 4 : 5.5;
-  return ''
-   + '<ellipse cx="60" cy="113" rx="33" ry="5.5" fill="rgba(0,0,0,.28)"/>'
-   + '<path d="M24 62c0-22 16-38 36-38s36 16 36 38v18c0 12-16 20-36 20s-36-8-36-20z" '
-   +   'fill="#FF5CA8" stroke="#160C24" stroke-width="5" stroke-linejoin="round"/>'
-   + '<path d="M34 28l6 16M86 28l-6 16" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>'
-   + '<circle cx="34" cy="25" r="6.5" fill="#C6F135" stroke="#160C24" stroke-width="4"/>'
-   + '<circle cx="86" cy="25" r="6.5" fill="#C6F135" stroke="#160C24" stroke-width="4"/>'
-   + '<circle cx="47" cy="58" r="12.5" fill="#FFF4E0" stroke="#160C24" stroke-width="4"/>'
-   + '<circle cx="75" cy="58" r="12.5" fill="#FFF4E0" stroke="#160C24" stroke-width="4"/>'
-   + '<circle cx="47" cy="60" r="'+r+'" fill="#160C24"/>'
-   + '<circle cx="75" cy="60" r="'+r+'" fill="#160C24"/>'
-   + '<path d="'+mouth+'" fill="none" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>';
-}
+/* Snacks and stars, as inline SVG. Grumbo himself is in core/monsters.js,
+   and snacks from the shop are in core/items.js. */
 
 /* ---------------- Snacks ---------------- */
 export const SNACKS = [

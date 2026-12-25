@@ -1,6 +1,7 @@
-/* Stars, levels and setup choices, saved on this device only.
+/* Stars, levels, islands, shop items and setup choices, saved on this device only.
    Everything goes through load() and save(), so moving to an online account
    later means changing this file and nothing else. */
+import { ITEMS } from "./items.js";
 import { FRESH, climb } from "./ladder.js";
 
 const KEY = "monster-maths";
@@ -17,7 +18,12 @@ function load(){
   if (!isObject(d)) d = {};
   return {
     v: 1,
-    stars: count(d.stars),
+    stars: count(d.stars),            // every star ever earned
+    spent: Math.min(count(d.spent), count(d.stars)),
+    islands: count(d.islands),        // bosses beaten; the next one is open
+    owned: Array.isArray(d.owned) ? d.owned.filter(id => ITEMS[id]) : [],
+    looks: isObject(d.looks) ? d.looks : {},
+    quests: isObject(d.quests) ? d.quests : {},
     skills: isObject(d.skills) ? d.skills : {},
     choices: isObject(d.choices) ? d.choices : {}
   };
@@ -33,7 +39,8 @@ function skillIn(d, skill){
   return isObject(s) && count(s.level) && Array.isArray(s.recent) ? s : FRESH;
 }
 
-export function stars(){ return load().stars; }
+/* Stars left to spend. */
+export function stars(){ const d = load(); return d.stars - d.spent; }
 export function addStar(){ const d = load(); d.stars++; save(d); }
 
 export function levelOf(skill, top){ return Math.min(skillIn(load(), skill).level, top); }
@@ -45,6 +52,65 @@ export function record(skill, ok, top){
   d.skills[skill] = climb({ level:before, recent:now.recent }, ok, top);
   save(d);
   return d.skills[skill].level > before;
+}
+
+/* Which skills have been played, without the prefix. */
+export function playedSkills(prefix){
+  return Object.keys(load().skills).filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
+}
+
+/* ---- map ---- */
+export function islandsBeaten(){ return load().islands; }
+/* True, with bonus stars, only the first time. */
+export function beatIsland(n, bonus){
+  const d = load();
+  if (n !== d.islands + 1) return false;
+  d.islands = n;
+  d.stars += bonus;
+  save(d);
+  return true;
+}
+
+/* ---- daily quest: one per monster per day, on this device's calendar ---- */
+export function today(date = new Date()){
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join("-");
+}
+export function questDone(who){ return load().quests[who] === today(); }
+export function finishQuest(who, bonus){
+  const d = load();
+  if (d.quests[who] === today()) return false;
+  d.quests[who] = today();
+  d.stars += bonus;
+  save(d);
+  return true;
+}
+
+/* ---- shop ---- */
+export function owns(id){ return load().owned.includes(id); }
+export function buy(id){
+  const d = load(), item = ITEMS[id];
+  if (!item || d.owned.includes(id) || d.stars - d.spent < item.price) return false;
+  d.spent += item.price;
+  d.owned.push(id);
+  save(d);
+  return true;
+}
+export function ownedIn(slot){ return load().owned.filter(id => ITEMS[id].slot === slot); }
+
+/* What a monster has on: { hat, face, color }, only things that are owned. */
+export function lookOf(who){
+  const d = load(), saved = isObject(d.looks[who]) ? d.looks[who] : {}, look = {};
+  ["hat", "face", "color"].forEach(slot => {
+    const id = saved[slot];
+    if (d.owned.includes(id) && ITEMS[id].slot === slot) look[slot] = id;
+  });
+  return look;
+}
+export function wear(who, slot, id){
+  const look = lookOf(who), d = load();
+  if (id) look[slot] = id; else delete look[slot];
+  d.looks[who] = look;
+  save(d);
 }
 
 /* Remembered setup choices. Falls back unless the saved value is allowed. */

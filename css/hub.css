@@ -18,7 +18,7 @@ body{
 .wordmark span{display:block;color:var(--pink)}
 
 .lang{
-  flex:none;margin-top:6px;
+  flex:none;
   display:flex;border:3px solid rgba(255,244,224,.22);
   border-radius:14px;overflow:hidden;
 }
@@ -41,6 +41,7 @@ body{
   transition:transform .07s ease, box-shadow .07s ease;
 }
 .door:active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+.face svg{display:block}
 .door svg{width:88px;height:88px;flex:none}
 .door h2{margin:0;font-size:25px;font-weight:700;line-height:1.05}
 .door p{margin:5px 0 0;font-size:14px;font-weight:500;color:rgba(255,244,224,.6);line-height:1.35}
@@ -52,16 +53,58 @@ body{
 .door.little .age{background:var(--pink);color:var(--ink)}
 .door.big .age{background:var(--sky);color:var(--ink)}
 
-.foot{text-align:center;font-size:13px;font-weight:500;color:rgba(255,244,224,.32);flex:none;margin:0}
-
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .door.little svg{animation:float 3.2s ease-in-out infinite}
 .door.big svg{animation:float 3.2s ease-in-out .9s infinite}
 
-.total{justify-content:center;font-size:24px}
-.total svg{width:30px;height:30px}
 .erase{
   align-self:center;flex:none;font-family:inherit;font-size:13px;font-weight:500;
   background:none;border:none;color:rgba(255,244,224,.5);text-decoration:underline;padding:6px 12px;cursor:pointer;
 }
 .erase[hidden]{display:none}
+
+.stage{overflow-y:auto}
+.corner{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:4px}
+
+.quest{
+  flex:none;display:flex;align-items:center;gap:10px;
+  background:var(--tangerine);color:var(--ink);
+  border:5px solid var(--ink);border-radius:24px;padding:8px 10px 8px 16px;
+}
+.quest>div{flex:1}
+.quest b{display:block;font-size:19px;line-height:1.1}
+.quest small{font-size:13px;font-weight:600}
+.questbtn{
+  position:relative;width:56px;height:56px;flex:none;border-radius:18px;
+  background:var(--cream);border:4px solid var(--ink);display:grid;place-items:center;
+}
+.questbtn svg{width:44px;height:44px}
+.questbtn:active{transform:scale(.94)}
+.questbtn.done{background:var(--lime)}
+.questbtn.done::after{
+  content:"✓";position:absolute;right:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--lime);font-size:15px;font-weight:700;display:grid;place-items:center;
+}
+
+.places{flex:none;display:flex;gap:12px}
+.place{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,244,224,.08);border:5px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);
+  padding:9px 6px;color:inherit;text-decoration:none;font-size:16px;font-weight:700;line-height:1.1;
+}
+.place:active{transform:translateY(6px);box-shadow:none}
+.place svg{width:36px;height:36px;flex:none}
+
+@media (max-height:760px){
+  .stage{gap:10px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+  .doors{gap:12px}
+  .door{padding:10px 12px;gap:12px}
+  .door svg{width:70px;height:70px}
+  .door p{font-size:13px;margin-top:3px}
+  .door .age{margin-top:5px;padding:3px 9px}
+}
+@media (max-height:600px){
+  .wordmark{font-size:32px}
+  .door p{display:none}
+  .door svg{width:58px;height:58px}
+}

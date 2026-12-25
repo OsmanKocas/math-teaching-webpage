@@ -154,3 +154,4 @@ body{
 .range[aria-pressed="true"] svg{color:var(--ink)}
 .party .starcount{font-size:30px}
 .party .starcount svg{width:36px;height:36px}
+.playbtn[hidden]{display:none}

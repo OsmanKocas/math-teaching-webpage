@@ -1,10 +1,13 @@
 /* Drawing: monster, snacks, stars, confetti. */
 import { $ } from "../core/dom.js";
+import { ITEMS } from "../core/items.js";
+import { grumbo } from "../core/monsters.js";
+import { lookOf, ownedIn } from "../core/progress.js";
 import { rand, pick } from "../core/random.js";
-import { monsterSVG, SNACKS, STAR_PATH } from "./art.js";
+import { SNACKS, STAR_PATH } from "./art.js";
 import { ROUND, state } from "./context.js";
 
-export function setMonster(mood, id = "monster"){ $(id).innerHTML = monsterSVG(mood); }
+export function setMonster(mood, id = "monster"){ $(id).innerHTML = grumbo(mood, lookOf("grumbo")); }
 
 /* cls restarts the hop or shake: "yay", "hmm" or "" */
 export function setBay(cls){
@@ -15,14 +18,16 @@ export function setBay(cls){
   bay.className = "bay " + cls;
 }
 
-let snack = 0;
-export function newSnack(){ snack = rand(0, SNACKS.length - 1); }
+let snack = SNACKS[0];
+export function newSnack(){
+  snack = pick(SNACKS.concat(ownedIn("snack").map(id => ITEMS[id].art)));
+}
 
 /* Put count snacks in a box, arriving one after another. */
 export function addSnacks(box, count, cls, gap){
   for (let i = 0; i < count; i++){
     box.insertAdjacentHTML("beforeend",
-      '<svg class="item ' + cls + '" viewBox="0 0 64 64">' + SNACKS[snack] + '</svg>');
+      '<svg class="item ' + cls + '" viewBox="0 0 64 64">' + snack + '</svg>');
   }
   Array.from(box.children).forEach((c, i) => { c.style.animationDelay = (i * gap) + "s"; });
 }

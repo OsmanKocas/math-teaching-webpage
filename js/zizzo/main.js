@@ -4,7 +4,8 @@ import { $, press, reveal } from "../core/dom.js";
 import { fill, wireLangButton, withLang } from "../core/i18n.js";
 import { paintStarCount } from "../core/star-count.js";
 import { LANG, T, blip } from "./context.js";
-import { begin, leaveRound, level, setAid, setTier, settings, togglePicture, typeKey } from "./round.js";
+import { kindFromAddress } from "./kinds.js";
+import { begin, beginPractice, leaveRound, level, setAid, setTier, settings, togglePicture, typeKey } from "./round.js";
 
 /* ---- labels ---- */
 function paint(selector, texts){
@@ -33,8 +34,6 @@ paint("#aids .tier", T.aids);
 paintTiers();
 paintSetup();
 document.querySelector(".veil").textContent = T.veil;
-$("again").textContent = T.again;
-$("switch").textContent = T.other;
 wireLangButton($("langBtn"), $("langTag"), "math.html", LANG);
 
 /* ---- setup screen ---- */
@@ -44,7 +43,7 @@ $("ops").addEventListener("click", e => {
   settings.op = o.dataset.op;
   paintTiers();
   blip(560, .12);
-  begin();
+  beginPractice();
 });
 
 function wireChoice(id, choose){
@@ -73,11 +72,12 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---- moving between screens ---- */
-["quit", "quit2", "switch"].forEach(id => $(id).addEventListener("click", () => {
-  leaveRound();
-  paintSetup();
-}));
-$("again").addEventListener("click", begin);
+["quit", "quit2"].forEach(id => $(id).addEventListener("click", leaveRound));
+["quit", "quit2", "switch"].forEach(id => $(id).addEventListener("click", paintSetup));
 $("toHub").addEventListener("click", () => { location.href = withLang("index.html", LANG); });
+
+/* From the map or the daily quest, go straight into the round. */
+const asked = kindFromAddress(level);
+if (asked) begin(asked);
 
 reveal();

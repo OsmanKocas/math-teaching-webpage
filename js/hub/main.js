@@ -1,6 +1,7 @@
 import { $, reveal } from "../core/dom.js";
 import { detectLang, fill, withLang } from "../core/i18n.js";
-import { hasProgress, reset } from "../core/progress.js";
+import { grumbo, svg, zizzo } from "../core/monsters.js";
+import { hasProgress, lookOf, questDone, reset } from "../core/progress.js";
 import { paintStarCount } from "../core/star-count.js";
 import { STRINGS } from "./strings.js";
 
@@ -11,7 +12,17 @@ function paint(){
   const T = STRINGS[lang];
   document.documentElement.lang = lang;
   $("wordmark").innerHTML = T.title + "<span>" + T.title2 + "</span>";
-  $("foot").textContent = T.foot;
+  $("faceGrumbo").innerHTML = svg(grumbo("idle", lookOf("grumbo")));
+  $("faceZizzo").innerHTML  = svg(zizzo("idle", lookOf("zizzo")));
+
+  const done = { grumbo:questDone("grumbo"), zizzo:questDone("zizzo") };
+  $("questTitle").textContent = T.quest;
+  $("questHint").textContent = done.grumbo && done.zizzo ? T.questTomorrow : T.questHint;
+  paintQuest($("questGrumbo"), "Grumbo", "count.html", grumbo, done.grumbo);
+  paintQuest($("questZizzo"),  "Zizzo",  "math.html",  zizzo,  done.zizzo);
+
+  paintPlace($("toMap"),  "map.html",  T.map);
+  paintPlace($("toShop"), "shop.html", T.shop);
   $("erase").textContent = T.erase;
   $("erase").hidden = !hasProgress();
   paintStarCount();
@@ -20,6 +31,21 @@ function paint(){
   paintDoor($("doorMath"),  "math.html",  T.mathBlurb,  T.mathAge);
 
   buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+}
+
+/* Today's quest with one monster. A finished one shows a tick and rests. */
+function paintQuest(link, name, page, draw, done){
+  link.innerHTML = svg(draw(done ? "yay" : "idle", lookOf(name.toLowerCase())));
+  link.classList.toggle("done", done);
+  link.setAttribute("aria-label", T_(done ? "questIsDone" : "quest") + ": " + name);
+  if (done) link.removeAttribute("href");
+  else link.href = withLang(page, lang) + "&quest=1";
+}
+const T_ = key => STRINGS[lang][key];
+
+function paintPlace(link, page, label){
+  link.href = withLang(page, lang);
+  link.querySelector("span").textContent = label;
 }
 
 function paintDoor(door, page, blurb, age){

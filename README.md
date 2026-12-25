@@ -1,17 +1,22 @@
 # Monster Maths / Canavar Matematik
 
-Two maths games for kids, built as a phone web app, in English and Turkish.
+Maths games for kids, built as a phone web app, in English and Turkish.
 No build step, no dependencies, no server code — just static files.
 
 ## Structure
 
 ```
-index.html  count.html  math.html    page markup only
+index.html  count.html  math.html
+map.html  shop.html                  page markup only
 css/base.css                         colours, reset, page frame (all pages)
-css/hub.css  grumbo.css  zizzo.css   one per page
+css/hub.css  grumbo.css  zizzo.css
+    map.css  shop.css                one per page
 js/core/                             shared: language, sound, speech, timers,
-                                     random, levels (ladder), saving (progress)
-js/hub/                              pick a monster
+                                     random, levels (ladder), saving (progress),
+                                     monsters and what they wear (items)
+js/hub/                              pick a monster, daily quest
+js/map/                              island map; islands.js is the path
+js/shop/                             monster shop
 js/grumbo/                           counting, ages 3-5
   modes/                             one file per game: count, feed, more
   levels.js                          how big the numbers get
@@ -20,6 +25,8 @@ js/grumbo/                           counting, ages 3-5
 js/zizzo/                            four operations and fractions, ages 5-9
   questions.js                       makes the questions (pure, tested)
   levels.js                          the ten steps for each skill
+  kinds.js                           practice, island, boss and quest rounds
+  blocks.js                          tens-and-ones pictures
   pictures.js                        dots, arrays, plates, bars
   sum-view.js  fraction-view.js      show a question, collect the answer
   round.js                           turns, marking, results
@@ -67,7 +74,20 @@ storage. Nothing leaves the device, and no name or age is asked for.
   the game to the Home Screen avoids that, but the Home Screen copy keeps its
   own separate progress.
 
-The rules are in `js/core/ladder.js`, saving is in `js/core/progress.js`, and
+## Island map, shop and daily quest
+
+- **Map:** 18 islands. Seven right first time out of 10 beats the boss and
+  opens the next one, with 10 bonus stars the first time. Practice on the
+  Zizzo page stays open for everything.
+- **Shop:** stars buy hats, glasses, colours and snacks. Trying things on is
+  free. Spending lowers the star total shown, never the levels.
+- **Daily quest:** one short mixed round per monster per day, with 10 bonus
+  stars. Missing a day costs nothing, and there are no streaks.
+
+To add an island, edit `js/map/islands.js`. To add a shop item, add it to
+`js/core/items.js` and name it in `js/shop/strings.js`.
+
+The level rules are in `js/core/ladder.js`, saving is in `js/core/progress.js`, and
 the steps are in `levels.js` for each monster.
 
 ### Turkish speech
@@ -165,7 +185,7 @@ installed, delete the shortcut and re-add it.
 
 ## Adding a third language
 
-Copy the `en` block in each of the three `strings.js` files and translate the
+Copy the `en` block in each of the five `strings.js` files and translate the
 values. Add the code to `LANGS` in `js/core/i18n.js`, a button to
 `index.html`, and update `wireLangButton`, which currently flips between two
 languages. For a language whose number words carry suffixes, watch the `give`

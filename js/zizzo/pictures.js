@@ -1,4 +1,5 @@
 import { fill } from "../core/i18n.js";
+import { addBlocks, takeBlocks } from "./blocks.js";
 
 /* A bar cut into d parts with n shaded. */
 export function bar(n, d, cls){
@@ -16,13 +17,13 @@ export function bar(n, d, cls){
      −  a group with some crossed out
      ×  a rectangular array (rows of columns)
      ÷  a total shared onto equal plates
-   Big numbers fall back to a compact summary so we
-   never try to draw 96 dots on a phone.               */
+   Past 20, + and − switch to tens-and-ones blocks (blocks.js).
+   Big rows use small dots. Big sharing falls back to words. */
 
 function dots(n, cls){
   var s = "";
   for (var i=0;i<n;i++){
-    s += '<i class="dot '+(cls||"")+'" style="animation-delay:'+(i*0.022)+'s"></i>';
+    s += '<i class="dot '+(cls||"")+'" style="animation-delay:'+(Math.min(i,40)*0.022)+'s"></i>';
   }
   return s;
 }
@@ -32,8 +33,8 @@ function tooMany(n){ return n > 40; }
 export function drawModel(inner, q, T){
 
   if (q.op === "+"){
-    if (tooMany(q.a + q.b)){
-      inner.innerHTML = summary(fill(T.mAdd, { a:q.a, b:q.b }));
+    if (q.a + q.b > 20){
+      inner.innerHTML = addBlocks(q.a, q.b, T);
       return;
     }
     inner.innerHTML =
@@ -43,8 +44,8 @@ export function drawModel(inner, q, T){
   }
 
   else if (q.op === "−"){
-    if (tooMany(q.a)){
-      inner.innerHTML = summary(fill(T.mSub, { a:q.a, b:q.b }));
+    if (q.a > 20){
+      inner.innerHTML = takeBlocks(q.a, q.b, T);
       return;
     }
     inner.innerHTML =
@@ -52,13 +53,9 @@ export function drawModel(inner, q, T){
   }
 
   else if (q.op === "×"){
-    if (tooMany(q.a * q.b)){
-      inner.innerHTML = summary(fill(T.mMul, { a:q.a, b:q.b }));
-      return;
-    }
     var rows = "";
     for (var r=0;r<q.a;r++) rows += '<div class="arow">'+dots(q.b)+'</div>';
-    inner.innerHTML = '<div class="array">'+rows+'</div>';
+    inner.innerHTML = '<div class="array'+(tooMany(q.a * q.b) || q.a > 6 ? " tight" : "")+'">'+rows+'</div>';
   }
 
   else {

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Monster Maths">
+<meta name="theme-color" content="#2E1A47">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Monster shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<div class="stage">
+  <div class="topbar">
+    <button class="iconbtn" id="toHub" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z" fill="#FFF4E0"/></svg>
+    </button>
+    <h1 id="title"></h1>
+    <div class="starcount"></div>
+  </div>
+  <div class="mirror">
+    <button class="who" id="pickGrumbo" aria-label="Grumbo"></button>
+    <button class="who" id="pickZizzo" aria-label="Zizzo"></button>
+  </div>
+  <div class="scroll" id="shelves"></div>
+  <button class="act" id="act"></button>
+</div>
+
+<script type="module" src="js/shop/main.js"></script>
+</body>
+</html>

@@ -22,28 +22,25 @@
 
   <div class="head">
     <h1 class="wordmark" id="wordmark"></h1>
-    <div class="lang">
-      <button data-l="en" aria-pressed="false">EN</button>
-      <button data-l="tr" aria-pressed="false">TR</button>
+    <div class="corner">
+      <div class="lang">
+        <button data-l="en" aria-pressed="false">EN</button>
+        <button data-l="tr" aria-pressed="false">TR</button>
+      </div>
+      <div class="starcount"></div>
     </div>
+  </div>
+
+  <div class="quest">
+    <div><b id="questTitle"></b><small id="questHint"></small></div>
+    <a class="questbtn" id="questGrumbo"></a>
+    <a class="questbtn" id="questZizzo"></a>
   </div>
 
   <div class="doors">
 
     <a class="door little" id="doorCount" href="count.html">
-      <svg viewBox="0 0 120 120">
-        <ellipse cx="60" cy="112" rx="32" ry="5" fill="rgba(0,0,0,.28)"/>
-        <path d="M24 62c0-22 16-38 36-38s36 16 36 38v18c0 12-16 20-36 20s-36-8-36-20z"
-              fill="#FF5CA8" stroke="#160C24" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M34 28l6 16M86 28l-6 16" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="34" cy="25" r="6.5" fill="#C6F135" stroke="#160C24" stroke-width="4"/>
-        <circle cx="86" cy="25" r="6.5" fill="#C6F135" stroke="#160C24" stroke-width="4"/>
-        <circle cx="47" cy="58" r="12.5" fill="#FFF4E0" stroke="#160C24" stroke-width="4"/>
-        <circle cx="75" cy="58" r="12.5" fill="#FFF4E0" stroke="#160C24" stroke-width="4"/>
-        <circle cx="47" cy="60" r="5.5" fill="#160C24"/>
-        <circle cx="75" cy="60" r="5.5" fill="#160C24"/>
-        <path d="M44 78q16 16 32 0" fill="none" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>
-      </svg>
+      <div class="face" id="faceGrumbo"></div>
       <div>
         <h2>Grumbo</h2>
         <p class="blurb"></p>
@@ -52,17 +49,7 @@
     </a>
 
     <a class="door big" id="doorMath" href="math.html">
-      <svg viewBox="0 0 120 120">
-        <ellipse cx="60" cy="112" rx="32" ry="5" fill="rgba(0,0,0,.28)"/>
-        <path d="M22 58c0-20 17-34 38-34s38 14 38 34v22c0 11-17 18-38 18s-38-7-38-18z"
-              fill="#4CC9F0" stroke="#160C24" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M60 24V8" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="60" cy="8" r="7" fill="#FF9F1C" stroke="#160C24" stroke-width="4"/>
-        <circle cx="60" cy="54" r="19" fill="#FFF4E0" stroke="#160C24" stroke-width="5"/>
-        <circle cx="60" cy="56" r="8" fill="#160C24"/>
-        <path d="M42 86h36" stroke="#160C24" stroke-width="5" stroke-linecap="round"/>
-        <path d="M50 86v7M60 86v7M70 86v7" stroke="#160C24" stroke-width="4.5" stroke-linecap="round"/>
-      </svg>
+      <div class="face" id="faceZizzo"></div>
       <div>
         <h2>Zizzo</h2>
         <p class="blurb"></p>
@@ -72,8 +59,16 @@
 
   </div>
 
-  <div class="starcount total"></div>
-  <p class="foot" id="foot"></p>
+  <div class="places">
+    <a class="place" id="toMap">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34q18-14 36 0-2 8-18 8T6 34z" fill="#FFD84D" stroke="#160C24" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32V6l14 6-14 6" fill="#FF5CA8" stroke="#160C24" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span></span>
+    </a>
+    <a class="place" id="toShop">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v20H8z" fill="#FFF4E0" stroke="#160C24" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 20l5-13h26l5 13q-4 6-9 0-5 6-9 0-5 6-9 0-5 6-9 0z" fill="#4CC9F0" stroke="#160C24" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 40V30h8v10" fill="#FF9F1C" stroke="#160C24" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      <span></span>
+    </a>
+  </div>
   <button class="erase" id="erase" hidden></button>
 </div>
 
