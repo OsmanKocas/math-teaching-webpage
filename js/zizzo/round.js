@@ -62,6 +62,7 @@ function newTurn(){
   q = nextQuestion();
   document.documentElement.style.setProperty("--accent", ACCENT[q.skill]);
   view = q.kind === "sum" ? sumView : fractionView;
+  $("inner").classList.remove("hinted");
   view.render(q, grade);
   fitPicture();
   paintPicture();
@@ -146,6 +147,7 @@ function wrong(node){
   if (tries === 1){
     note.textContent = T.miss1;
     settings.aid = true;              // help arrives when it's needed
+    $("inner").classList.add("hinted");
     paintPicture();
   } else if (tries === 2){
     note.textContent = T.miss2;

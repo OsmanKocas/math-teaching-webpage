@@ -9,13 +9,14 @@
 import { fill, withLang } from "../core/i18n.js";
 import { beatIsland, finishQuest, islandsBeaten, playedSkills } from "../core/progress.js";
 import { pick, rand } from "../core/random.js";
+import { chestAfter } from "../map/chests.js";
 import { HEARTS, ISLANDS, QUEST_STARS, WIN_STARS } from "../map/islands.js";
 import { LANG, T } from "./context.js";
 import { questionAt } from "./levels.js";
 import { makeQuestion } from "./questions.js";
 
 const OPS = ["+", "−", "×", "÷", "½"];
-const go = page => () => { location.href = withLang(page, LANG); };
+const go = (page, extra = "") => () => { location.href = withLang(page, LANG) + extra; };
 
 export function practice(settings, level){
   return {
@@ -45,8 +46,8 @@ export function island(n, withBoss){
       const bonus = beatIsland(n, WIN_STARS);
       return {
         won: true,
-        lines: [T.bossWon, bonus && fill(T.bonus, { n:WIN_STARS }), bonus && n < ISLANDS.length && T.nextIsland],
-        first: back, second: null
+        lines: [T.bossWon, bonus && fill(T.bonus, { n:WIN_STARS }), bonus && (chestAfter(n) ? T.chestWaits : T.nextIsland)],
+        first: bonus ? { label:T.toMap, run:go("map.html", "&won=" + n) } : back, second: null
       };
     }
   };

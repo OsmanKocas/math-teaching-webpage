@@ -21,6 +21,7 @@ function load(){
     stars: count(d.stars),            // every star ever earned
     spent: Math.min(count(d.spent), count(d.stars)),
     islands: count(d.islands),        // bosses beaten; the next one is open
+    chests: Array.isArray(d.chests) ? d.chests.filter(Number.isInteger) : [],   // opened
     owned: Array.isArray(d.owned) ? d.owned.filter(id => ITEMS[id]) : [],
     looks: isObject(d.looks) ? d.looks : {},
     quests: isObject(d.quests) ? d.quests : {},
@@ -71,6 +72,16 @@ export function beatIsland(n, bonus){
   return true;
 }
 
+export function chestOpened(k){ return load().chests.includes(k); }
+/* Open chest k and keep the prize. */
+export function openChest(k, prize){
+  const d = load();
+  if (d.chests.includes(k)) return;
+  d.chests.push(k);
+  if (!d.owned.includes(prize)) d.owned.push(prize);
+  save(d);
+}
+
 /* ---- daily quest: one per monster per day, on this device's calendar ---- */
 export function today(date = new Date()){
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join("-");
@@ -89,7 +100,7 @@ export function finishQuest(who, bonus){
 export function owns(id){ return load().owned.includes(id); }
 export function buy(id){
   const d = load(), item = ITEMS[id];
-  if (!item || d.owned.includes(id) || d.stars - d.spent < item.price) return false;
+  if (!item || item.chest || d.owned.includes(id) || d.stars - d.spent < item.price) return false;
   d.spent += item.price;
   d.owned.push(id);
   save(d);

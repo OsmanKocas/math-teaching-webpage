@@ -45,3 +45,44 @@ body{background:linear-gradient(#24305F,#1C4A6E 60%,#17566F)}
 .go:active{transform:translateY(3px)}
 
 @media (max-width:340px){.topbar h1{font-size:17px}}
+
+/* chests, and Zizzo on the path */
+.sheet[hidden]{display:none}
+.chest{cursor:pointer;outline:none}
+.chest.shut{opacity:.55}
+.chest.ready .box{animation:bounce 1s ease-in-out infinite}
+.chest.ready .glow{fill:rgba(255,216,77,.4)}
+.chest:focus-visible rect{stroke:var(--sky)}
+#walker{pointer-events:none}
+@keyframes bounce{50%{transform:translateY(-7px) rotate(-3deg)}}
+
+.treasure{
+  position:fixed;inset:0;z-index:5;display:grid;place-items:center;
+  background:rgba(22,12,36,.72);padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 12px);
+}
+.treasure[hidden]{display:none}
+.card{
+  width:100%;max-width:400px;max-height:100%;overflow-y:auto;text-align:center;
+  background:var(--grape);border:5px solid var(--tangerine);border-radius:28px;padding:14px;
+  display:flex;flex-direction:column;gap:10px;animation:popin .35s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes popin{from{transform:scale(.7);opacity:0}}
+.card>*{flex:none}
+#prizeArt svg{width:116px;height:116px;display:block;margin:auto}
+.card h2{margin:0;font-size:22px;color:var(--lime);line-height:1.15}
+.card section{background:rgba(255,244,224,.08);border-radius:18px;padding:11px 12px}
+.card h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--tangerine)}
+.card p{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.small{
+  align-self:center;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:8px 16px;
+}
+section .small{margin-top:9px}
+.small:disabled{background:none;border-color:transparent;color:var(--lime)}
+.card .go{font-family:inherit;cursor:pointer}
+@media (max-height:620px){
+  #prizeArt svg{width:76px;height:76px}
+  .card{gap:7px;padding:10px}
+  .card p{font-size:15px}
+  .card section{padding:8px 10px}
+}

@@ -27,6 +27,7 @@ js/zizzo/                            four operations and fractions, ages 5-9
   levels.js                          the ten steps for each skill
   kinds.js                           practice, island, boss and quest rounds
   blocks.js                          tens-and-ones pictures
+  areas.js                           big times cut into easier facts
   pictures.js                        dots, arrays, plates, bars
   sum-view.js  fraction-view.js      show a question, collect the answer
   round.js                           turns, marking, results
@@ -79,6 +80,8 @@ storage. Nothing leaves the device, and no name or age is asked for.
 - **Map:** 18 islands. Seven right first time out of 10 beats the boss and
   opens the next one, with 10 bonus stars the first time. Practice on the
   Zizzo page stays open for everything.
+- **Chests:** every third island has one, with a prize the shop doesn't sell, a
+  joke and a fun fact. Edit them in `js/map/chests.js`.
 - **Shop:** stars buy hats, glasses, colours and snacks. Trying things on is
   free. Spending lowers the star total shown, never the levels.
 - **Daily quest:** one short mixed round per monster per day, with 10 bonus

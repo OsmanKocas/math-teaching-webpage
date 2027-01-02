@@ -289,9 +289,6 @@ body{
 .rod.gone,.flat.gone,.cube.gone{background:none;border:2px dashed rgba(255,244,224,.4)}
 .blocknote{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:14px;font-weight:600;color:rgba(255,244,224,.7)}
 
-.array.tight{gap:3px}
-.array.tight .arow{gap:3px}
-.array.tight .dot{width:11px;height:11px;border-width:2px}
 
 /* ============ BOSS AND RESULTS ============ */
 .fight{display:flex;align-items:center;gap:8px}
@@ -306,8 +303,6 @@ body{
 #reached span{display:block;margin-top:4px;font-size:18px}
 .again[hidden],.ghost[hidden]{display:none}
 @media (max-height:700px){
-  .array.tight .dot{width:8px;height:8px;border-width:1.5px}
-  .array.tight,.array.tight .arow{gap:2px}
   .done{gap:9px}
   #friend,#friend svg{height:68px}
   .done .big{font-size:54px}
@@ -321,3 +316,23 @@ body{
   .key{padding:5px 0;font-size:22px}
   .slot{height:48px}
 }
+
+/* ============ BIG TIMES ============ */
+.blockrow:has(.area){gap:8px;align-items:flex-end}
+.piece{--tint:var(--accent);display:flex;flex-direction:column;align-items:center;gap:5px}
+.piece.p1{--tint:var(--tangerine)}
+.piece b{font-size:16px;font-weight:700;line-height:1.15;text-align:center;white-space:nowrap;color:var(--tint)}
+.area{
+  --s:17px;
+  width:calc(var(--c) * var(--s));height:calc(var(--r) * var(--s));flex:none;
+  border-radius:4px;border:2px solid var(--ink);box-sizing:content-box;
+  background:
+    repeating-linear-gradient(to right,transparent 0 calc(var(--s) - 2px),rgba(22,12,36,.45) calc(var(--s) - 2px) var(--s)),
+    repeating-linear-gradient(to bottom,transparent 0 calc(var(--s) - 2px),rgba(22,12,36,.45) calc(var(--s) - 2px) var(--s)),
+    var(--tint);
+}
+.later{display:block;visibility:hidden}
+.hinted .later{visibility:visible}
+.blockrow.stacked{flex-direction:column;align-items:flex-start}
+.stacked .piece{flex-direction:row-reverse;gap:10px}
+.stacked .later{display:inline}

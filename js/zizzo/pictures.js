@@ -1,4 +1,5 @@
 import { fill } from "../core/i18n.js";
+import { timesArea } from "./areas.js";
 import { addBlocks, takeBlocks } from "./blocks.js";
 
 /* A bar cut into d parts with n shaded. */
@@ -18,7 +19,8 @@ export function bar(n, d, cls){
      ×  a rectangular array (rows of columns)
      ÷  a total shared onto equal plates
    Past 20, + and − switch to tens-and-ones blocks (blocks.js).
-   Big rows use small dots. Big sharing falls back to words. */
+   Past 20, × is cut into easier facts (areas.js). Big sharing falls back
+   to words. */
 
 function dots(n, cls){
   var s = "";
@@ -53,9 +55,13 @@ export function drawModel(inner, q, T){
   }
 
   else if (q.op === "×"){
+    if (q.a * q.b > 20){
+      inner.innerHTML = timesArea(q.a, q.b);
+      return;
+    }
     var rows = "";
     for (var r=0;r<q.a;r++) rows += '<div class="arow">'+dots(q.b)+'</div>';
-    inner.innerHTML = '<div class="array'+(tooMany(q.a * q.b) || q.a > 6 ? " tight" : "")+'">'+rows+'</div>';
+    inner.innerHTML = '<div class="array">'+rows+'</div>';
   }
 
   else {

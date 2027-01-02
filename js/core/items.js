@@ -3,7 +3,9 @@
 
    slot   hat, face or color are worn; snack joins the food Grumbo's games use.
    art    hats sit on the head at 60,28 on the monsters' 120x120 grid. Faces
-          have one drawing per monster. Snacks are drawn on a 64x64 grid. */
+          have one drawing per monster. Snacks are drawn on a 64x64 grid.
+   chest  true means it is found on the island map (js/map/chests.js), not sold.
+   box    the part of the drawing the shop shows, when the usual one cuts it. */
 const S = 'stroke="#160C24" stroke-linejoin="round" stroke-linecap="round" stroke-width=';
 
 export const ITEMS = {
@@ -28,5 +30,16 @@ export const ITEMS = {
 
   banana: { slot:"snack", price:15, art:'<path d="M14 18c2 22 16 34 36 32 4 0 5-5 1-7C38 40 28 32 24 16c-1-5-10-4-10 2z" fill="#FFD84D" ' + S + '"4"/>' },
   donut:  { slot:"snack", price:20, art:'<circle cx="32" cy="32" r="22" fill="#FF5CA8" ' + S + '"4"/><circle cx="32" cy="32" r="7" fill="#2E1A47" ' + S + '"4"/><path d="M20 22l4 3M42 19l-2 5M47 36l-5-1M22 44l4-4M38 47l-1-5" stroke="#FFF4E0" stroke-width="3.5" stroke-linecap="round"/>' },
-  melon:  { slot:"snack", price:20, art:'<path d="M8 24h48c0 16-10 28-24 28S8 40 8 24z" fill="#FF7A6B" ' + S + '"4"/><path d="M8 24h48" stroke="#7BE0AD" stroke-width="5" stroke-linecap="round"/><path d="M22 33v4M32 36v5M42 33v4" ' + S + '"3.5"/>' }
+  melon:  { slot:"snack", price:20, art:'<path d="M8 24h48c0 16-10 28-24 28S8 40 8 24z" fill="#FF7A6B" ' + S + '"4"/><path d="M8 24h48" stroke="#7BE0AD" stroke-width="5" stroke-linecap="round"/><path d="M22 33v4M32 36v5M42 33v4" ' + S + '"3.5"/>' },
+
+  pirate: { slot:"hat", chest:true, art:'<path d="M28 31Q36 2 60 3t32 28Q60 17 28 31z" fill="#4A3A6B" ' + S + '"4.5"/><path d="M33 26Q60 13 87 26" fill="none" stroke="#FFF4E0" stroke-width="2.5"/><circle cx="60" cy="11" r="4.6" fill="#FFF4E0"/><path d="M57.5 15h5v2.6h-5z" fill="#FFF4E0"/><circle cx="58.2" cy="11" r="1.2" fill="#160C24"/><circle cx="61.8" cy="11" r="1.2" fill="#160C24"/>' },
+  headphones: { slot:"hat", chest:true, box:"8 2 104 72", art:'<path d="M22 50C20 6 100 6 98 50" fill="none" stroke="#160C24" stroke-width="12" stroke-linecap="round"/><path d="M22 50C20 6 100 6 98 50" fill="none" stroke="#FF7A6B" stroke-width="5" stroke-linecap="round"/><rect x="13" y="44" width="16" height="26" rx="8" fill="#FFD84D" ' + S + '"4"/><rect x="91" y="44" width="16" height="26" rx="8" fill="#FFD84D" ' + S + '"4"/>' },
+  propeller: { slot:"hat", chest:true, art:'<path d="M39 30c0-13 9-19 21-19s21 6 21 19q-21 6-42 0z" fill="#4CC9F0" ' + S + '"4.5"/><path d="M51 32q-1-15 9-21 10 6 9 21z" fill="#FFD84D" ' + S + '"3"/><path d="M60 11V4" ' + S + '"4"/><path d="M60 4Q48-4 40 3q9 6 20 1 11 5 20-1-8-7-20 1z" fill="#FF5CA8" ' + S + '"3.5"/>' },
+  hearts: { slot:"face", chest:true, art:{
+    grumbo:'<g fill="#FF3D6E" fill-opacity=".72" ' + S + '"4"><path d="M47 74C31 63 30 56 32 51q5-9 15-1 10-8 15 1 2 5-15 23z"/><path d="M75 74C59 63 58 56 60 51q5-9 15-1 10-8 15 1 2 5-15 23z"/></g>',
+    zizzo:'<path d="M60 80C36 64 33 54 36 45q8-14 24-2 16-12 24 2 3 9-24 35z" fill="#FF3D6E" fill-opacity=".6" ' + S + '"4.5"/>' } },
+  starry: { slot:"face", chest:true, box:"22 32 78 52", art:{
+    grumbo:'<g fill="none" stroke="#FFD84D" stroke-width="4.5" stroke-linejoin="round"><path d="M47 39l5.6 11.6 12.6 1.8-9.1 9 2.1 12.6L47 68l-11.2 6 2.1-12.6-9.1-9 12.6-1.8z"/><path d="M75 39l5.6 11.6 12.6 1.8-9.1 9 2.1 12.6L75 68l-11.2 6 2.1-12.6-9.1-9 12.6-1.8z"/></g>',
+    zizzo:'<path d="M60 24l9 18.5 20 3-14.500 14.300 3.400 20.200L60 70.500 42.100 80l3.400-20.200L31 45.500l20-3z" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linejoin="round"/>' } },
+  icecream: { slot:"snack", chest:true, art:'<path d="M20 32l12 27 12-27z" fill="#FFB65C" ' + S + '"4"/><path d="M25 42l12-9M29 51l12-13" stroke="#160C24" stroke-width="2"/><path d="M14 32c-3-16 8-26 18-26s21 10 18 26q-6 5-9 0-5 5-9 0-5 5-9 0-4 5-9 0z" fill="#FFF4E0" ' + S + '"4"/><circle cx="32" cy="8" r="5" fill="#FF3D6E" ' + S + '"3.5"/>' }
 };

@@ -2,6 +2,7 @@
 import { $, reveal } from "../core/dom.js";
 import { detectLang, fill, withLang } from "../core/i18n.js";
 import { ITEMS } from "../core/items.js";
+import { thumb } from "../core/thumb.js";
 import { grumbo, svg, zizzo } from "../core/monsters.js";
 import { buy, lookOf, owns, stars, wear } from "../core/progress.js";
 import { makeBlip } from "../core/sound.js";
@@ -12,22 +13,17 @@ const lang = detectLang(), T = STRINGS[lang], blip = makeBlip(.18, .15);
 const DRAW = { grumbo, zizzo };
 let who = "grumbo", tried = null;
 
+/* A chest prize stays a mystery until it is found. */
+const hidden = id => ITEMS[id].chest && !owns(id);
 const isOn = id => lookOf(who)[ITEMS[id].slot] === id;
-
-function thumb(id){
-  const { slot, art, fill:color } = ITEMS[id];
-  if (slot === "snack") return '<svg viewBox="0 0 64 64">' + art + '</svg>';
-  if (slot === "hat")   return '<svg viewBox="28 -4 76 44">' + art + '</svg>';
-  if (slot === "face")  return '<svg viewBox="20 26 80 60">' + art.grumbo + '</svg>';
-  return '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="' + color + '" stroke="#160C24" stroke-width="5"/></svg>';
-}
 
 function buildShelves(){
   $("shelves").innerHTML = Object.keys(T.shelves).map(slot =>
     '<h2>' + T.shelves[slot] + '</h2><div class="shelf">'
     + Object.keys(ITEMS).filter(id => ITEMS[id].slot === slot).map(id =>
-        '<button class="item" data-id="' + id + '">' + thumb(id)
-        + '<b>' + T.names[id] + '</b><small></small></button>').join("")
+        '<button class="item" data-id="' + id + '">'
+        + (hidden(id) ? '<svg viewBox="0 0 64 64"><text x="32" y="46" text-anchor="middle" font-size="42" font-weight="700" fill="#FFF4E0" opacity=".45">?</text></svg>' : thumb(id))
+        + '<b>' + (hidden(id) ? T.secret : T.names[id]) + '</b><small></small></button>').join("")
     + '</div>').join("");
 }
 
@@ -35,7 +31,7 @@ function paint(){
   paintStarCount();
   Object.keys(DRAW).forEach(name => {
     const look = lookOf(name), box = $(name === "grumbo" ? "pickGrumbo" : "pickZizzo");
-    if (name === who && tried && ITEMS[tried].slot !== "snack") look[ITEMS[tried].slot] = tried;
+    if (name === who && tried && !hidden(tried) && ITEMS[tried].slot !== "snack") look[ITEMS[tried].slot] = tried;
     box.innerHTML = svg(DRAW[name](name === who ? "yay" : "idle", look));
     box.setAttribute("aria-pressed", name === who);
   });
@@ -43,7 +39,7 @@ function paint(){
     const id = b.dataset.id, mine = owns(id);
     b.classList.toggle("tried", id === tried);
     b.classList.toggle("mine", mine);
-    b.querySelector("small").textContent = !mine ? ITEMS[id].price + " ★" : isOn(id) ? "♥" : "✓";
+    b.querySelector("small").textContent = hidden(id) ? T.inChest : !mine ? ITEMS[id].price + " ★" : isOn(id) ? "♥" : "✓";
   });
   paintButton();
 }
@@ -51,7 +47,8 @@ function paint(){
 function paintButton(){
   const b = $("act"), short = tried ? ITEMS[tried].price - stars() : 0;
   let label = T.look, live = false;
-  if (tried && !owns(tried)){
+  if (tried && hidden(tried)) label = T.findIt;
+  else if (tried && !owns(tried)){
     live = short <= 0;
     label = live ? fill(T.get, { n:ITEMS[tried].price }) : fill(T.need, { n:short });
   } else if (tried && ITEMS[tried].slot === "snack") label = T.snack;
